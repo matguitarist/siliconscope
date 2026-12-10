@@ -3,6 +3,19 @@
     <channel>
         <title>SiliconScope</title>
         <item>
+            <title>1.4.2</title>
+            <pubDate>Thu, 10 Dec 2026 07:59:59 -0500</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## A steadier Update button and Log page
+
+- The Update button never counts a Homebrew, disk image or copy step as done when its result was lost, and long output no longer piles up.
+- The Log page stays smooth while filtering, copies rows with Command-C, and Follow Live reads only the new lines.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/siliconscope/releases/download/v1.4.2/SiliconScope-1.4.2.zip" length="5016493" type="application/octet-stream" sparkle:edSignature="fEFWus6xAIV/SEylUlRxls1i6xpgbwOxIBuYxxWQnT3jcOHlEMMPNLk4XBy78tlSYUkSZC6HO6afE1Xogbj0CA=="/>
+        </item>
+        <item>
             <title>1.4.1</title>
             <pubDate>Wed, 25 Nov 2026 18:59:58 -0500</pubDate>
             <sparkle:version>8</sparkle:version>
