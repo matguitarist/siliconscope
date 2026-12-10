@@ -497,7 +497,7 @@
 			repositoryURL = "https://github.com/matguitarist/LogKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.6.0;
+				minimumVersion = 0.7.0;
 			};
 		};
 		EE6E1BBC38B91F52B9B4762C /* XCRemoteSwiftPackageReference "ProcessKit" */ = {
@@ -505,7 +505,7 @@
 			repositoryURL = "https://github.com/matguitarist/ProcessKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.2.1;
+				minimumVersion = 0.3.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

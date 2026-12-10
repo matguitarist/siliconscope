@@ -17,11 +17,11 @@ packages:
   # Runs brew, ditto, hdiutil and tar for the Update button.
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
-    from: 0.2.1
+    from: 0.3.0
   # The log viewer the apps share (the Log page).
   LogKit:
     url: https://github.com/matguitarist/LogKit
-    from: 0.6.0
+    from: 0.7.0
   # Self-updates for the app (tools/release.sh publishes the appcast).
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
