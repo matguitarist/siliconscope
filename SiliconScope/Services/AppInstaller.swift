@@ -1,4 +1,5 @@
 import AppKit
+import ArchiveKit
 import CryptoKit
 import Foundation
 import LogKit
@@ -151,11 +152,14 @@ actor AppInstaller {
         let feedSigned = try verifyEdSignature(archive: archive, download: download, app: app)
 
         let extracted = work.appending(path: "extracted")
-        try FileManager.default.createDirectory(at: extracted, withIntermediateDirectories: true)
         let lowercased = fileName.lowercased()
         let searchRoot: URL
         if lowercased.hasSuffix(".zip") {
-            try runChecked("/usr/bin/ditto", ["-x", "-k", archive.path, extracted.path], what: "unzip the download")
+            do {
+                try await Zip.unpack(archive, into: extracted)
+            } catch {
+                throw InstallError("Couldn't unzip the download: \(error.localizedDescription)")
+            }
             searchRoot = extracted
         } else if lowercased.hasSuffix(".dmg") {
             let mount = work.appending(path: "mount")
@@ -164,7 +168,11 @@ actor AppInstaller {
             mountPoint = mount
             searchRoot = mount
         } else if [".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tbz", ".tar.xz"].contains(where: lowercased.hasSuffix) {
-            try runChecked("/usr/bin/tar", ["-xf", archive.path, "-C", extracted.path], what: "unpack the download")
+            do {
+                try await AnyArchive.unpack(archive, into: extracted)
+            } catch {
+                throw InstallError("Couldn't unpack the download: \(error.localizedDescription)")
+            }
             searchRoot = extracted
         } else {
             throw InstallError("\(app.name) ships its update as “\(fileName)”, which SiliconScope can't install. Use Open Download Page.")

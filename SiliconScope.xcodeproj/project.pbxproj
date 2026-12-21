@@ -22,6 +22,7 @@
 		7251B26424754A4FFEB11CDE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB3C3BF9A75341F2CFB1898 /* AppModel.swift */; };
 		7D5769D20CA3C5BCC43773E4 /* NativeCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C912D6F25A9E5B7C8833C6 /* NativeCheck.swift */; };
 		7DF5BF680B61198FE9D4102C /* MachOReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65197273EA8EBE36F89A4968 /* MachOReader.swift */; };
+		81DFB93370C4C384F226C020 /* ProcessKit in Frameworks */ = {isa = PBXBuildFile; productRef = FDDB1BF9F2485AB0D28C7A13 /* ProcessKit */; };
 		90FF2CFB8B4D224A0527BE01 /* AppMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E68D5CD242704F290A75A5 /* AppMenus.swift */; };
 		91769267719954E8470632FD /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FDE11B27780162F1777141 /* AppIconView.swift */; };
 		9A170E6C7E4C0A97D4A048D3 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = B682F6481A811B0D699C68FC /* AppCommands.swift */; };
@@ -33,7 +34,7 @@
 		C5ABC8596CEB7BAD984DC51C /* ProcessScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6E9D1C5CD4C527372C1A5A /* ProcessScanner.swift */; };
 		C8E10B954B55CD1AE1ABAC27 /* LogKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 95B587BBCEC6C79466243824 /* LogKitUI */; };
 		D989296BE2D9BD86052A8A8B /* ProcessListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D680063B976FA2260460AC01 /* ProcessListView.swift */; };
-		DF92B90A41CC9DE1AA66A2A4 /* ProcessKit in Frameworks */ = {isa = PBXBuildFile; productRef = FDDB1BF9F2485AB0D28C7A13 /* ProcessKit */; };
+		DF92B90A41CC9DE1AA66A2A4 /* ArchiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = AF74A4F56B9127D193A2C19E /* ArchiveKit */; };
 		EED86654ED230FDF97360B6B /* AppItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B3A9BF6F3481492E9DC5FB /* AppItem.swift */; };
 		EF95F3763E929A893743D8D4 /* AppListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D4C0A798109DFD336271BE /* AppListView.swift */; };
 		F0F2FEAD54DE6CF42C246B41 /* AppRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE828D672BE5659C6CFEE764 /* AppRow.swift */; };
@@ -83,7 +84,8 @@
 			files = (
 				C8E10B954B55CD1AE1ABAC27 /* LogKitUI in Frameworks */,
 				A2C81E840E9B2145E4CD3EF8 /* Sparkle in Frameworks */,
-				DF92B90A41CC9DE1AA66A2A4 /* ProcessKit in Frameworks */,
+				DF92B90A41CC9DE1AA66A2A4 /* ArchiveKit in Frameworks */,
+				81DFB93370C4C384F226C020 /* ProcessKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -195,6 +197,7 @@
 			packageProductDependencies = (
 				95B587BBCEC6C79466243824 /* LogKitUI */,
 				3672F58F760CD7418B583EF1 /* Sparkle */,
+				AF74A4F56B9127D193A2C19E /* ArchiveKit */,
 				FDDB1BF9F2485AB0D28C7A13 /* ProcessKit */,
 			);
 			productName = SiliconScope;
@@ -225,6 +228,7 @@
 			mainGroup = 7A25C06A4EB772E8EDEEA29C;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				DCB9688730D86437D962EB20 /* XCRemoteSwiftPackageReference "ArchiveKit" */,
 				620156620EE312FB3EDED006 /* XCRemoteSwiftPackageReference "LogKit" */,
 				EE6E1BBC38B91F52B9B4762C /* XCRemoteSwiftPackageReference "ProcessKit" */,
 				1458DD0C373EFCC5196062AB /* XCRemoteSwiftPackageReference "Sparkle" */,
@@ -500,6 +504,14 @@
 				minimumVersion = 0.7.0;
 			};
 		};
+		DCB9688730D86437D962EB20 /* XCRemoteSwiftPackageReference "ArchiveKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/matguitarist/ArchiveKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.3.2;
+			};
+		};
 		EE6E1BBC38B91F52B9B4762C /* XCRemoteSwiftPackageReference "ProcessKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/matguitarist/ProcessKit";
@@ -520,6 +532,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 620156620EE312FB3EDED006 /* XCRemoteSwiftPackageReference "LogKit" */;
 			productName = LogKitUI;
+		};
+		AF74A4F56B9127D193A2C19E /* ArchiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DCB9688730D86437D962EB20 /* XCRemoteSwiftPackageReference "ArchiveKit" */;
+			productName = ArchiveKit;
 		};
 		FDDB1BF9F2485AB0D28C7A13 /* ProcessKit */ = {
 			isa = XCSwiftPackageProductDependency;

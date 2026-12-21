@@ -14,7 +14,11 @@ settings:
     MARKETING_VERSION: "1.4.2"
     CURRENT_PROJECT_VERSION: "9"
 packages:
-  # Runs brew, ditto, hdiutil and tar for the Update button.
+  # Zips and tarballs with Zip Slip checks for the Update button.
+  ArchiveKit:
+    url: https://github.com/matguitarist/ArchiveKit
+    from: 0.3.2
+  # Runs brew, ditto and hdiutil for the Update button.
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
     from: 0.3.0
@@ -40,6 +44,7 @@ targets:
       - package: LogKit
         product: LogKitUI
       - package: Sparkle
+      - package: ArchiveKit
       - package: ProcessKit
     # A locally ("ad-hoc") signed app with the hardened runtime can't load
     # separately signed frameworks (Sparkle) without this.
