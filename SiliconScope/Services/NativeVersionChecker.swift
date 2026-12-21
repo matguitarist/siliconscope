@@ -1,3 +1,4 @@
+import DownloadKit
 import Foundation
 
 /// Finds out whether an Intel-only app has a version that runs natively on
@@ -18,7 +19,7 @@ import Foundation
 actor NativeVersionChecker {
     static let shared = NativeVersionChecker()
 
-    private let session: URLSession
+    private let options: DownloadOptions
     private var caskIndex: CaskIndex?
 
     private static let caskIndexURL = URL(string: "https://formulae.brew.sh/api/cask.json")!
@@ -27,8 +28,7 @@ actor NativeVersionChecker {
     init() {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 20
-        configuration.httpAdditionalHeaders = ["User-Agent": "SiliconScope"]
-        session = URLSession(configuration: configuration)
+        options = DownloadOptions(session: URLSession(configuration: configuration), userAgent: "SiliconScope", timeout: 20)
     }
 
     func check(_ app: AppItem, sources: Set<NativeCheck.Source> = Set(NativeCheck.Source.allCases)) async throws -> NativeCheck {
@@ -113,8 +113,7 @@ actor NativeVersionChecker {
            let cached = try? Data(contentsOf: cacheURL) {
             data = cached
         } else {
-            let (downloaded, response) = try await session.data(from: Self.caskIndexURL)
-            try Self.requireSuccess(response, what: "Homebrew's cask index")
+            let downloaded = try await fetchData(from: Self.caskIndexURL, what: "Homebrew's cask index")
             try? FileManager.default.createDirectory(at: cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? downloaded.write(to: cacheURL, options: .atomic)
             data = downloaded
@@ -129,8 +128,7 @@ actor NativeVersionChecker {
 
     private func sparkleCheck(_ app: AppItem) async throws -> NativeCheck? {
         guard let feedURL = app.updateFeedURL, feedURL.scheme == "https" || feedURL.scheme == "http" else { return nil }
-        let (data, response) = try await session.data(from: feedURL)
-        try Self.requireSuccess(response, what: "\(app.name)'s update feed")
+        let data = try await fetchData(from: feedURL, what: "\(app.name)'s update feed")
         let items = AppcastParser.items(in: data)
         guard let newest = items.max(by: { !Self.isNewer($0.version, than: $1.version) }) else { return nil }
 
@@ -156,8 +154,7 @@ actor NativeVersionChecker {
               var components = URLComponents(string: "https://itunes.apple.com/lookup") else { return nil }
         components.queryItems = [.init(name: "bundleId", value: bundleID), .init(name: "entity", value: "macSoftware")]
         guard let url = components.url else { return nil }
-        let (data, response) = try await session.data(from: url)
-        try Self.requireSuccess(response, what: "the App Store")
+        let data = try await fetchData(from: url, what: "the App Store")
         struct Lookup: Decodable {
             struct Result: Decodable { let version: String?; let trackViewUrl: String? }
             let results: [Result]
@@ -178,9 +175,14 @@ actor NativeVersionChecker {
         candidate.compare(installed, options: .numeric) == .orderedDescending
     }
 
-    private static func requireSuccess(_ response: URLResponse, what: String) throws {
-        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw CheckError("\(what) answered HTTP \(http.statusCode).")
+    private func fetchData(from url: URL, what: String) async throws -> Data {
+        do {
+            return try await Download.data(from: url, options: options)
+        } catch let error as DownloadError {
+            if let status = error.status {
+                throw CheckError("\(what) answered HTTP \(status).")
+            }
+            throw CheckError(error.localizedDescription)
         }
     }
 }

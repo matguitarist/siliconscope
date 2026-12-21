@@ -1,6 +1,7 @@
 import AppKit
 import ArchiveKit
 import CryptoKit
+import DownloadKit
 import Foundation
 import LogKit
 import ProcessKit
@@ -27,7 +28,7 @@ actor AppInstaller {
 
     /// Returns where the old copy went in the Trash, when it can be put back.
     @discardableResult
-    func install(_ method: UpdateMethod, for app: AppItem, progress: Progress) async throws -> URL? {
+    func install(_ method: UpdateMethod, for app: AppItem, progress: @escaping Progress) async throws -> URL? {
         switch method {
         case .homebrew(let token):
             return try await installWithHomebrew(token: token, app: app, progress: progress)
@@ -129,7 +130,7 @@ actor AppInstaller {
 
     // MARK: - Download from the app's feed
 
-    private func installDownload(_ download: SparkleDownload, app: AppItem, progress: Progress) async throws -> URL? {
+    private func installDownload(_ download: SparkleDownload, app: AppItem, progress: @escaping Progress) async throws -> URL? {
         let work = FileManager.default.temporaryDirectory.appending(path: "SiliconScope-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
         var mountPoint: URL?
@@ -140,13 +141,22 @@ actor AppInstaller {
 
         await progress("Downloading…")
         AppLog.post(.info, "\(app.name): downloading \(download.url.absoluteString)", source: "Update Feed")
-        let (temporary, response) = try await URLSession.shared.download(from: download.url)
-        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw InstallError("The download answered HTTP \(http.statusCode).")
-        }
         let fileName = download.url.lastPathComponent.isEmpty ? "update" : download.url.lastPathComponent
         let archive = work.appending(path: fileName)
-        try FileManager.default.moveItem(at: temporary, to: archive)
+        do {
+            try await Download.file(download.url, to: archive,
+                                    options: DownloadOptions(userAgent: "SiliconScope", retry: .patient)) { p in
+                if let fraction = p.fraction {
+                    let percent = Int((fraction * 100).rounded())
+                    Task { @MainActor in progress("Downloading… \(percent)%") }
+                }
+            }
+        } catch let error as DownloadError {
+            if let status = error.status {
+                throw InstallError("The download answered HTTP \(status).")
+            }
+            throw InstallError(error.localizedDescription)
+        }
 
         await progress("Checking…")
         let feedSigned = try verifyEdSignature(archive: archive, download: download, app: app)

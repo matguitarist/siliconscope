@@ -18,6 +18,10 @@ packages:
   ArchiveKit:
     url: https://github.com/matguitarist/ArchiveKit
     from: 0.3.2
+  # Downloads with retries and resume for the Update button and version checks.
+  DownloadKit:
+    url: https://github.com/matguitarist/DownloadKit
+    from: 0.4.0
   # Runs brew, ditto and hdiutil for the Update button.
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
@@ -45,6 +49,7 @@ targets:
         product: LogKitUI
       - package: Sparkle
       - package: ArchiveKit
+      - package: DownloadKit
       - package: ProcessKit
     # A locally ("ad-hoc") signed app with the hardened runtime can't load
     # separately signed frameworks (Sparkle) without this.

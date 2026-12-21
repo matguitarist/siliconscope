@@ -1,5 +1,5 @@
 {
-  "originHash" : "8789139e5b08c3a06ab3755d8e39fefd4789684663699eacdfdade51633e2953",
+  "originHash" : "87865adf8170f68357e286304cc4db1399f0f9a87d72af46f88a4165191b076a",
   "pins" : [
     {
       "identity" : "archivekit",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "86634541025c50c3adad62c9235aa131f6c622c5",
         "version" : "0.3.2"
+      }
+    },
+    {
+      "identity" : "downloadkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/matguitarist/DownloadKit",
+      "state" : {
+        "revision" : "8e483091ddb445692b4aa346f9a5f59baef2b6bc",
+        "version" : "0.4.0"
       }
     },
     {
