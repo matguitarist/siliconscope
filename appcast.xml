@@ -3,6 +3,20 @@
     <channel>
         <title>SiliconScope</title>
         <item>
+            <title>1.4.4</title>
+            <pubDate>Tue, 22 Dec 2026 07:01:24 -0500</pubDate>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>1.4.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Every running process is listed again
+
+- Running Processes shows everything running on your Mac. Until now it listed only about a quarter of it, so an app running through Rosetta could be missing.
+- macOS's own processes appear in the list too.
+- While the Update button downloads an app, it shows the percentage, and it tries again when the connection drops.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/siliconscope/releases/download/v1.4.4/SiliconScope-1.4.4.zip" length="5685449" type="application/octet-stream" sparkle:edSignature="Tp65mDXMyRGwA+KVJnpfvvUbTuFgClgBz1d0/TNDeuQWB4PlLZS0KYiLBHlo8Md/BMnicMEnzA1QWESrjJdSBA=="/>
+        </item>
+        <item>
             <title>1.4.3</title>
             <pubDate>Mon, 21 Dec 2026 14:36:15 -0500</pubDate>
             <sparkle:version>10</sparkle:version>
