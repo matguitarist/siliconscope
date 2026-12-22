@@ -1,7 +1,11 @@
 # SiliconScope
 
-A Mac app that shows which of your apps still run through Rosetta — and finds
+> [Version française](README.fr.md)
+
+A native Mac app that shows which of your apps still run through Rosetta — and finds
 the Apple Silicon versions you could install instead.
+
+**[Download SiliconScope](https://github.com/matguitarist/siliconscope/releases/latest/download/SiliconScope.dmg)** · macOS 14 or later (updates itself with Sparkle).
 
 - **Installed Apps**: every app in /Applications and ~/Applications (and any
   folder you add), marked Intel, Universal or Apple Silicon, read straight
@@ -15,11 +19,11 @@ the Apple Silicon versions you could install instead.
 
 CrossOver launchers for Windows programs are recognised and labelled.
 
-macOS 14 or later. Download the latest version from
-[Releases](https://github.com/matguitarist/siliconscope/releases/latest);
-it updates itself.
-
 ## Build
 
-    xcodegen generate
-    xcodebuild -project SiliconScope.xcodeproj -scheme SiliconScope build
+Requires Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+
+```sh
+xcodegen generate
+xcodebuild -project SiliconScope.xcodeproj -scheme SiliconScope build
+```
