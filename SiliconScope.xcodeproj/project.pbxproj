@@ -529,7 +529,7 @@
 			repositoryURL = "https://github.com/matguitarist/ProcessKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.3.0;
+				minimumVersion = 0.4.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

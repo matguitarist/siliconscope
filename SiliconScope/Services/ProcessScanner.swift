@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import ProcessKit
 
 /// Enumerates running processes and determines whether each is executing
 /// natively on Apple Silicon or is being translated by Rosetta 2.
@@ -11,16 +12,13 @@ import Foundation
 /// as translated even though a native slice exists.
 enum ProcessScanner {
     private static let P_TRANSLATED: Int32 = 0x0002_0000
-    /// PROC_PIDPATHINFO_MAXSIZE (4 * MAXPATHLEN) from <sys/proc_info.h>.
-    /// Hardcoded because the macro doesn't import into Swift.
-    private static let maxPathInfoSize = 4 * 1024
 
     static func listProcesses() -> [ProcessItem] {
         var results: [ProcessItem] = []
         results.reserveCapacity(512)
 
-        for pid in allPIDs() where pid > 0 {
-            guard let path = executablePath(for: pid) else { continue }
+        for pid in ProcessList.pids() {
+            guard let path = ProcessList.path(of: pid) else { continue }
             let translated = isTranslated(pid: pid)
             let architecture: Architecture
             if translated {
@@ -35,27 +33,6 @@ enum ProcessScanner {
             results.append(ProcessItem(id: pid, name: name, path: path, isTranslated: translated, architecture: architecture))
         }
         return results
-    }
-
-    private static func allPIDs() -> [Int32] {
-        let bufferSize = proc_listallpids(nil, 0)
-        guard bufferSize > 0 else { return [] }
-
-        var pids = [Int32](repeating: 0, count: Int(bufferSize))
-        let byteCount = Int32(pids.count * MemoryLayout<Int32>.size)
-        let actualBytes = pids.withUnsafeMutableBytes { buffer in
-            proc_listallpids(buffer.baseAddress, byteCount)
-        }
-        guard actualBytes > 0 else { return [] }
-        let actualCount = min(pids.count, Int(actualBytes) / MemoryLayout<Int32>.size)
-        return Array(pids.prefix(actualCount))
-    }
-
-    private static func executablePath(for pid: Int32) -> String? {
-        var buffer = [UInt8](repeating: 0, count: maxPathInfoSize)
-        let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
-        guard length > 0 else { return nil }
-        return String(decoding: buffer.prefix(Int(length)), as: UTF8.self)
     }
 
     private static func isTranslated(pid: Int32) -> Bool {

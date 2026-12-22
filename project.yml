@@ -22,10 +22,10 @@ packages:
   DownloadKit:
     url: https://github.com/matguitarist/DownloadKit
     from: 0.4.0
-  # Runs brew, ditto and hdiutil for the Update button.
+  # Runs brew, ditto and hdiutil for the Update button, and lists the running processes.
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
-    from: 0.3.0
+    from: 0.4.0
   # The log viewer the apps share (the Log page).
   LogKit:
     url: https://github.com/matguitarist/LogKit
