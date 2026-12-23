@@ -3,6 +3,17 @@
     <channel>
         <title>SiliconScope</title>
         <item>
+            <title>1.4.5</title>
+            <pubDate>Wed, 23 Dec 2026 10:28:49 -0500</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>1.4.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- Updated shared Mac kits (ArchiveKit 0.4.0, DownloadKit 0.5.0, ProcessKit 0.5.0, LogKit 0.8.0).
+- Hardened segmented downloads, archive extraction safety, `kqueue` subprocess handling, and off-main log filtering.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/siliconscope/releases/download/v1.4.5/SiliconScope-1.4.5.zip" length="6039976" type="application/octet-stream" sparkle:edSignature="KJ8Q/CK6Y6s2waP0DIz9ObUfJgYn1/2uOySQ48Ag9ANdR3Z1+Z0oO0NdftuGEOnE7TLMCRZVE5KscGliV0EJBw=="/>
+        </item>
+        <item>
             <title>1.4.4</title>
             <pubDate>Tue, 22 Dec 2026 07:01:24 -0500</pubDate>
             <sparkle:version>11</sparkle:version>
