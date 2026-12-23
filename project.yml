@@ -17,19 +17,19 @@ packages:
   # Zips and tarballs with Zip Slip checks for the Update button.
   ArchiveKit:
     url: https://github.com/matguitarist/ArchiveKit
-    from: 0.3.2
+    from: 0.4.0
   # Downloads with retries and resume for the Update button and version checks.
   DownloadKit:
     url: https://github.com/matguitarist/DownloadKit
-    from: 0.4.0
+    from: 0.5.0
   # Runs brew, ditto and hdiutil for the Update button, and lists the running processes.
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
-    from: 0.4.0
+    from: 0.5.0
   # The log viewer the apps share (the Log page).
   LogKit:
     url: https://github.com/matguitarist/LogKit
-    from: 0.7.0
+    from: 0.8.0
   # Self-updates for the app (tools/release.sh publishes the appcast).
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle

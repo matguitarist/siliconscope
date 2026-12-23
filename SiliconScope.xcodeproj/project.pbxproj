@@ -505,7 +505,7 @@
 			repositoryURL = "https://github.com/matguitarist/LogKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.7.0;
+				minimumVersion = 0.8.0;
 			};
 		};
 		6E12225E7D5EAA573C55EE9D /* XCRemoteSwiftPackageReference "DownloadKit" */ = {
@@ -513,7 +513,7 @@
 			repositoryURL = "https://github.com/matguitarist/DownloadKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.4.0;
+				minimumVersion = 0.5.0;
 			};
 		};
 		DCB9688730D86437D962EB20 /* XCRemoteSwiftPackageReference "ArchiveKit" */ = {
@@ -521,7 +521,7 @@
 			repositoryURL = "https://github.com/matguitarist/ArchiveKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.3.2;
+				minimumVersion = 0.4.0;
 			};
 		};
 		EE6E1BBC38B91F52B9B4762C /* XCRemoteSwiftPackageReference "ProcessKit" */ = {
@@ -529,7 +529,7 @@
 			repositoryURL = "https://github.com/matguitarist/ProcessKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.4.0;
+				minimumVersion = 0.5.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
