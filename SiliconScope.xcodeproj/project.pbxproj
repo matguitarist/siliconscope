@@ -521,7 +521,7 @@
 			repositoryURL = "https://github.com/matguitarist/ArchiveKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.4.0;
+				minimumVersion = 0.4.1;
 			};
 		};
 		EE6E1BBC38B91F52B9B4762C /* XCRemoteSwiftPackageReference "ProcessKit" */ = {

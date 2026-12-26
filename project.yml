@@ -17,7 +17,7 @@ packages:
   # Zips and tarballs with Zip Slip checks for the Update button.
   ArchiveKit:
     url: https://github.com/matguitarist/ArchiveKit
-    from: 0.4.0
+    from: 0.4.1
   # Downloads with retries and resume for the Update button and version checks.
   DownloadKit:
     url: https://github.com/matguitarist/DownloadKit
